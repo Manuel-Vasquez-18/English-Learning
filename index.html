@@ -1,0 +1,2815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Learning / Aprendizaje de inglés</title>
+
+<style>
+  :root {
+    --background: #f3f5f8;
+    --surface: #ffffff;
+    --ink: #292d35;
+    --muted: #747d8c;
+    --blue: #7898ff;
+    --cyan: #00dff0;
+    --purple: #a875ff;
+    --shadow: 0 22px 60px rgba(42, 54, 82, .12);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px;
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(0,223,240,.13), transparent 24%),
+      radial-gradient(circle at 88% 82%, rgba(168,117,255,.13), transparent 25%),
+      var(--background);
+  }
+
+  .app {
+    wwidth: min(100%, 980px);
+    min-height: 610px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+  }
+
+  .content {
+    padding: clamp(32px, 6vw, 70px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    z-index: 1;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    font-size: 12px;
+    color: #596477;
+    margin-bottom: 54px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: #18233a;
+    font-size: 20px;
+    background: linear-gradient(135deg, var(--cyan), #a9f8ff 48%, #b89aff);
+    box-shadow: 0 7px 20px rgba(0,223,240,.25);
+    flex-shrink: 0;
+  }
+
+  .eyebrow {
+    color: #7184b8;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    margin-bottom: 13px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.04;
+    letter-spacing: -.045em;
+    margin: 0 0 18px;
+    max-width: 480px;
+  }
+
+  h1 span {
+    background: linear-gradient(90deg, #6388ff, #a875ff 65%, #00bfd2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .intro {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 390px;
+    margin: 0 0 30px;
+  }
+
+  .primary {
+    border: 0;
+    border-radius: 15px;
+    padding: 16px 25px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: .02em;
+    background: linear-gradient(100deg, #6488ff, #9675ff);
+    box-shadow: 0 10px 24px rgba(111,132,255,.30);
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(111,132,255,.38);
+  }
+
+  .primary:focus-visible,
+  input:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
+  }
+
+  .primary:disabled,
+  .secondary:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .tagline {
+    margin-top: 34px;
+    color: #929aaa;
+    font-size: 12px;
+    letter-spacing: .04em;
+  }
+
+  .visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #eef4ff, #f5f0ff 60%, #e8fbfc);
+    overflow: hidden;
+  }
+
+  .orb {
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0,223,240,.22), rgba(168,117,255,.20));
+    filter: blur(1px);
+  }
+
+  .orbit {
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border-radius: 50%;
+    border: 1px dashed rgba(109,133,190,.35);
+    animation: rotate 32s linear infinite;
+  }
+
+  .orbit::before,
+  .orbit::after {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 18px var(--cyan);
+  }
+
+  .orbit::before { top: 52px; left: 64px; }
+
+  .orbit::after {
+    bottom: 45px;
+    right: 55px;
+    background: var(--purple);
+    box-shadow: 0 0 18px var(--purple);
+  }
+
+  @keyframes rotate {
+    to { transform: rotate(360deg); }
+  }
+
+  .mascot {
+    position: relative;
+    width: 220px;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 3.4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-13px) rotate(2deg); }
+  }
+
+  .mascot-body {
+    width: 158px;
+    height: 174px;
+    border-radius: 48% 48% 43% 43%;
+    position: relative;
+    margin-top: 50px;
+    background: linear-gradient(145deg, #7898ff, #a875ff);
+    box-shadow:
+      inset -12px -12px 0 rgba(61,65,160,.12),
+      0 22px 35px rgba(102,119,220,.25);
+  }
+
+  .mascot-body::before {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.18);
+    top: 22px;
+    left: 25px;
+    transform: rotate(-20deg);
+  }
+
+  .face {
+    position: absolute;
+    top: 59px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .eye {
+    width: 12px;
+    height: 17px;
+    background: #202b48;
+    border-radius: 50%;
+  }
+
+  .smile {
+    position: absolute;
+    top: 91px;
+    left: 62px;
+    width: 34px;
+    height: 17px;
+    border-bottom: 4px solid #202b48;
+    border-radius: 0 0 30px 30px;
+  }
+
+  .cheek {
+    position: absolute;
+    top: 91px;
+    width: 17px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ffb3c4;
+    opacity: .9;
+  }
+
+  .cheek.left { left: 28px; }
+  .cheek.right { right: 28px; }
+
+  .antenna {
+    position: absolute;
+    top: 20px;
+    left: 104px;
+    width: 7px;
+    height: 43px;
+    background: #7898ff;
+    border-radius: 8px;
+    transform: rotate(12deg);
+  }
+
+  .antenna::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -5px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 18px rgba(0,223,240,.8);
+  }
+
+  .spark {
+    position: absolute;
+    color: var(--purple);
+    font-size: 28px;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+
+  .spark.one { top: 22%; left: 18%; }
+  .spark.two {
+    right: 15%;
+    top: 31%;
+    color: #00cbdc;
+    animation-delay: .7s;
+  }
+  .spark.three {
+    bottom: 19%;
+    left: 22%;
+    font-size: 20px;
+    animation-delay: 1.1s;
+  }
+
+  @keyframes twinkle {
+    0%,100% { opacity: .45; transform: scale(.8) rotate(0); }
+    50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
+  }
+
+  .speech {
+    position: absolute;
+    bottom: 12%;
+    right: 9%;
+    padding: 12px 17px;
+    background: white;
+    border-radius: 15px 15px 4px 15px;
+    color: #6879ad;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 9px 25px rgba(66,82,130,.12);
+  }
+
+  .profile-screen {
+    display: none;
+    grid-column: 1 / -1;
+    padding: clamp(30px, 7vw, 75px);
+  }
+
+  .profile-screen.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .profile-screen .brand { margin-bottom: 35px; }
+
+  .profile-screen h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    margin: 0 0 12px;
+    letter-spacing: -.035em;
+  }
+
+  .profile-screen p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0 0 28px;
+  }
+
+  .form {
+    width: min(100%, 470px);
+    display: grid;
+    gap: 17px;
+  }
+
+  label {
+    display: grid;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 750;
+    color: #596477;
+  }
+
+  input {
+    width: 100%;
+    border: 1px solid #e1e6ef;
+    border-radius: 13px;
+    padding: 15px 16px;
+    background: #fbfcfe;
+    font: inherit;
+    color: var(--ink);
+  }
+
+  input[readonly] {
+    background: #f2f5fc;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .secondary {
+    border: 1px solid #dfe5ef;
+    background: white;
+    color: #647087;
+    border-radius: 14px;
+    padding: 15px 20px;
+    font-weight: 750;
+    cursor: pointer;
+  }
+
+  .welcome-note {
+    display: none;
+    margin-top: 22px;
+    padding: 14px 17px;
+    background: #effbfc;
+    border: 1px solid #d2f6f8;
+    border-radius: 13px;
+    color: #3b7880;
+    font-weight: 700;
+  }
+
+  .welcome-note.show { display: block; }
+
+  /* Pantallas de aprendizaje */
+
+  .learning-screen {
+    display: none;
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: clamp(24px, 5vw, 52px);
+  }
+
+  .learning-screen.active { display: block; }
+
+  .learning-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .learning-top .brand { margin: 0; }
+
+  .panel {
+    background: #fff;
+    border: 1px solid #edf0f6;
+    border-radius: 22px;
+    padding: clamp(20px, 3vw, 32px);
+    box-shadow: 0 12px 35px rgba(42,54,82,.07);
+  }
+
+  .muted {
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .progress-line {
+    height: 10px;
+    background: #edf0f7;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0 8px;
+  }
+
+  .progress-line > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg,var(--blue),var(--purple),var(--cyan));
+    transition: width .3s;
+  }
+
+  .category-grid,
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .category-card,
+  .phase-card {
+    text-align: left;
+    border: 1px solid #e8ecf4;
+    border-radius: 18px;
+    padding: 18px;
+    background: #fff;
+    cursor: pointer;
+    color: var(--ink);
+    transition: .2s;
+    font-family: inherit;
+  }
+
+  .category-card:hover,
+  .phase-card:hover {
+    transform: translateY(-3px);
+    border-color: #b7c5ff;
+    box-shadow: 0 10px 24px rgba(111,132,255,.12);
+  }
+
+  .category-card:disabled,
+  .phase-card:disabled {
+    opacity: .48;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .card-icon {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    display: block;
+    font-weight: 850;
+    font-size: 17px;
+  }
+
+  .card-sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+    line-height: 1.5;
+  }
+
+  .status {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #6e7fae;
+    background: #f0f3ff;
+    padding: 6px 9px;
+    border-radius: 20px;
+  }
+
+  .phase-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .phase-head h2 {
+    margin: 4px 0 8px;
+    font-size: clamp(25px,4vw,36px);
+  }
+
+  .activity {
+    max-width: 1100px;
+    margin: 22px auto 0;
+    text-align: center;
+  }
+
+  .word-image {
+    min-height: 155px;
+    display: grid;
+    place-items: center;
+    font-size: 92px;
+    background: linear-gradient(145deg,#f1f6ff,#f8f2ff);
+    border-radius: 20px;
+    margin: 18px 0;
+  }
+
+  .target-word {
+    font-size: clamp(27px,5vw,42px);
+    font-weight: 900;
+    margin: 12px 0;
+  }
+
+  .answer-input {
+    max-width: 520px;
+    margin: 10px auto;
+    text-align: center;
+    font-size: 18px;
+  }
+
+  .activity-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .feedback {
+    min-height: 52px;
+    padding: 12px;
+    margin: 14px auto 0;
+    max-width: 560px;
+    border-radius: 14px;
+    font-weight: 750;
+    line-height: 1.5;
+  }
+
+  .feedback.good {
+    background: #eafaf2;
+    color: #19784b;
+  }
+
+  .feedback.bad {
+    background: #fff0f1;
+    color: #b43b50;
+  }
+
+  .small-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .locked-note {
+    background: #f7f8fc;
+    padding: 12px 15px;
+    border-radius: 13px;
+    color: #747d8c;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 16px;
+  }
+
+  .mic-btn {
+    background: linear-gradient(100deg,#00bfd2,#7898ff);
+  }
+
+  .result-box {
+    text-align: center;
+    padding: 24px 10px;
+  }
+
+  .result-character {
+    height: 155px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .result-character .mascot {
+    transform: scale(.58);
+    transform-origin: center;
+    animation: victoryJump 1.2s ease-in-out infinite;
+  }
+
+  .result-character.falling .mascot {
+    animation: stumble 1.4s ease-in-out infinite;
+  }
+
+  @keyframes victoryJump {
+    0%,100% { transform: scale(.58) translateY(0) rotate(0); }
+    50% { transform: scale(.58) translateY(-24px) rotate(8deg); }
+  }
+
+  @keyframes stumble {
+    0%,100% { transform: scale(.58) rotate(0) translateY(0); }
+    35% { transform: scale(.58) rotate(-18deg) translateY(5px); }
+    65% { transform: scale(.58) rotate(55deg) translateY(28px); }
+  }
+
+  .result-box h2 {
+    font-size: clamp(30px,5vw,44px);
+    margin: 12px 0;
+  }
+
+  .result-box.success h2 { color: #6d83ed; }
+  .result-box.retry h2 { color: #9675d9; }
+
+  .btn-small {
+    padding: 12px 16px;
+    border-radius: 13px;
+  }
+
+  @media (max-width: 720px) {
+    body { padding: 14px; }
+
+    .app { grid-template-columns: 1fr; }
+
+    .content {
+      min-height: 540px;
+      padding: 35px 28px;
+    }
+
+    .brand { margin-bottom: 38px; }
+
+    .visual { min-height: 360px; }
+
+    .orbit {
+      width: 300px;
+      height: 300px;
+    }
+
+    .orb {
+      width: 240px;
+      height: 240px;
+    }
+
+    .mascot { transform: scale(.82); }
+
+    .mascot {
+      animation: floatSmall 3.4s ease-in-out infinite;
+    }
+
+    @keyframes floatSmall {
+      0%,100% { transform: translateY(0) scale(.82) rotate(-2deg); }
+      50% { transform: translateY(-10px) scale(.82) rotate(2deg); }
+    }
+
+    .profile-screen { min-height: 610px; }
+
+    .learning-screen { padding: 22px 16px; }
+
+    .word-image {
+      min-height: 125px;
+      font-size: 76px;
+    }
+
+    .learning-top { align-items: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+
+/* =====================================================
+   DISEÑO FUTURISTA - ENGLISH LEARNING
+   ===================================================== */
+
+:root {
+    --background: #080c19;
+    --surface: #111827;
+    --ink: #f1f5ff;
+    --muted: #a6b4ce;
+    --blue: #5488ff;
+    --cyan: #00e5ff;
+    --purple: #a855f7;
+}
+
+body {
+    background:
+        radial-gradient(circle at 10% 20%, #102e59, transparent 40%),
+        radial-gradient(circle at 90% 80%, #35145c, transparent 40%),
+        #080c19;
+}
+
+.app {
+    background: #101827;
+    border: 1px solid #354b78;
+    box-shadow: 0 0 45px #5488ff25;
+}
+
+.panel {
+    background: #151f33;
+    border: 1px solid #354b78;
+}
+
+.brand, label, .eyebrow {
+    color: #79dfff;
+}
+
+.visual {
+    background: linear-gradient(145deg, #102440, #25143e);
+}
+
+.primary {
+    background: linear-gradient(100deg, #2563eb, #9333ea);
+    border: 1px solid #879bff;
+    box-shadow: 0 0 18px #5488ff50;
+}
+
+.primary:hover {
+    box-shadow: 0 0 25px #00e5ff80;
+}
+
+.secondary {
+    background: #151f33;
+    color: #e3edff;
+    border: 1px solid #5488ff;
+}
+
+.category-card, .phase-card {
+    background: #111b2e;
+    border: 1px solid #354b78;
+    color: #ffffff;
+}
+
+.category-card:hover, .phase-card:hover {
+    border-color: #00e5ff;
+    box-shadow: 0 0 20px #00e5ff35;
+}
+
+input, input[readonly] {
+    background: #0b1220;
+    color: #ffffff;
+    border: 1px solid #48638f;
+}
+
+.progress-line {
+    background: #263249;
+}
+
+.progress-line > span {
+    background: linear-gradient(
+        90deg, #2563eb, #a855f7, #00e5ff
+    );
+    box-shadow: 0 0 15px #00e5ff;
+}
+
+.word-image {
+    background: linear-gradient(145deg, #dce6f8, #bfcce6);
+    border: 1px solid #5488ff;
+}
+
+.locked-note, .status {
+    background: #202d45;
+    color: #afc8ff;
+}
+
+.speech {
+    background: #18243b;
+    color: #79dfff;
+}
+
+.feedback.good {
+    background: #10352c;
+    color: #65ffb0;
+}
+
+.feedback.bad {
+    background: #3c1725;
+    color: #ff9cae;
+}
+
+.mascot-body {
+    box-shadow: 0 0 30px #a855f780;
+}
+
+.mascot .eye {
+    background: #ffffff;
+    box-shadow: 0 0 12px #00e5ff;
+}
+
+/* =====================================================
+   DISTRIBUCIÓN ADAPTATIVA DE PANTALLAS
+   ===================================================== */
+
+body {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.app {
+    width: min(100%, 1040px);
+}
+
+/* PANTALLA DE REGISTRO */
+
+.app:has(.profile-screen.active) {
+    width: min(100%, 1150px);
+    min-height: 550px;
+}
+
+.profile-screen {
+    padding: 40px;
+}
+
+.profile-screen .form {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* PANTALLAS DE APRENDIZAJE */
+
+.app:has(.learning-screen.active) {
+    width: min(100%, 1440px);
+}
+
+.learning-screen {
+    padding: 30px;
+}
+
+/* DISTRIBUCIÓN HORIZONTAL */
+
+@media (min-width: 1000px) {
+
+    .profile-screen .form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .profile-screen .actions {
+        grid-column: 1 / -1;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .phase-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+}
+
+/* =====================================================
+   DISTRIBUCIÓN HORIZONTAL DE LAS PRÁCTICAS
+   ===================================================== */
+
+#activityScreen .activity {
+    width: 100%;
+    max-width: 1100px;
+}
+
+@media (min-width: 900px) {
+
+    #activityScreen .activity:has(> .word-image) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 12px 35px;
+    }
+
+    #activityScreen .activity > .word-image {
+        grid-column: 1;
+        grid-row: 1 / span 5;
+        min-height: 250px;
+        font-size: 140px;
+        margin: 0;
+    }
+
+    #activityScreen .activity:has(> .word-image)
+    > :not(.word-image) {
+        grid-column: 2;
+    }
+
+    #activityScreen .answer-input {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #activityScreen .target-word {
+        margin: 8px 0;
+    }
+
+}
+
+</style>
+
+<link rel="stylesheet" href="resultados/resultados.css">
+
+</head>
+
+<body>
+<main class="app">
+
+  <!-- PANTALLA DE BIENVENIDA ORIGINAL -->
+
+  <section class="content" id="home">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      ENGLISH LEARNING<br>
+      APRENDIZAJE DE INGLÉS
+    </div>
+
+    <div class="eyebrow">
+      Learn at your own pace <br>
+      Aprende a tu ritmo
+    </div>
+
+    <h1>
+      Learn English<br>
+      <span>¡Aprende inglés!</span>
+    </h1>
+
+    <p class="intro">
+      Explore, practice and overcome small challenges.<br>
+      Explora, practica y supera pequeños desafíos.
+    </p>
+
+    <button class="primary" id="startButton">
+      START<br>
+      COMENZAR <span aria-hidden="true">→</span>
+    </button>
+
+    <div class="tagline">
+      LEARN • PRACTICE • ACHIEVE<br>
+      APRENDE • PRACTICA • SUPERA
+    </div>
+  </section>
+
+  <!-- PERSONAJE ORIGINAL -->
+
+  <section class="visual" id="visual" aria-label="Welcome character / Personaje de bienvenida">
+    <div class="orb"></div>
+    <div class="orbit"></div>
+
+    <span class="spark one">✦</span>
+    <span class="spark two">✧</span>
+    <span class="spark three">✦</span>
+
+    <div class="mascot" aria-hidden="true">
+      <div class="antenna"></div>
+      <div class="mascot-body">
+        <div class="face">
+          <i class="eye"></i>
+          <i class="eye"></i>
+        </div>
+        <div class="cheek left"></div>
+        <div class="cheek right"></div>
+        <div class="smile"></div>
+      </div>
+    </div>
+
+    <div class="speech">
+      You can do it! <br>
+      ¡Tú puedes!
+    </div>
+  </section>
+
+  <!-- PERFIL -->
+
+  <section class="profile-screen" id="profile">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      ENGLISH LEARNING / APRENDIZAJE DE INGLÉS
+    </div>
+
+    <div class="eyebrow">
+      Your learning space / Tu espacio de aprendizaje
+    </div>
+
+    <h2>Let's meet you! / ¡Vamos a conocerte!</h2>
+
+    <p>
+      Enter your name and grade to personalize your learning experience.<br>
+      Escribe tu nombre y grado para personalizar tu experiencia de aprendizaje.
+    </p>
+
+    <form class="form" id="profileForm">
+      <label for="userName">
+        Your name / Tu nombre
+        <input
+          id="userName"
+          name="userName"
+          type="text"
+          maxlength="30"
+          placeholder="E.g. Alex / Ej. Alex"
+          autocomplete="given-name"
+          required
+        >
+      </label>
+
+      <label for="userGrade">
+        Your grade / Tu grado
+        <input
+          id="userGrade"
+          name="userGrade"
+          type="text"
+          maxlength="20"
+          placeholder="E.g. 5th grade / Ej. 5.º grado"
+          required
+        >
+      </label>
+
+      <div class="actions">
+        <button class="secondary" type="button" id="backButton">
+          ← BACK / VOLVER
+        </button>
+
+        <button class="primary" type="submit">
+          SAVE AND CONTINUE / GUARDAR Y CONTINUAR →
+        </button>
+      </div>
+    </form>
+
+    <div class="welcome-note" id="welcomeNote" role="status"></div>
+  </section>
+
+  <!-- MENÚ PRINCIPAL Y CATEGORÍAS -->
+
+  <section class="learning-screen" id="dashboard">
+    <div class="learning-top">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        ENGLISH LEARNING / APRENDIZAJE DE INGLÉS
+      </div>
+
+      <button class="secondary" type="button" onclick="editProfile()">
+        PROFILE / PERFIL
+      </button>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">
+        YOUR LEARNING JOURNEY / TU CAMINO DE APRENDIZAJE
+      </div>
+
+      <h2 id="helloTitle">Welcome! / ¡Bienvenido!</h2>
+      <p class="muted" id="gradeLabel"></p>
+
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;font-size:13px;margin-top:22px">
+        <span>OVERALL PROGRESS / PROGRESO GENERAL</span>
+        <span id="overallPercent">0%</span>
+      </div>
+
+      <div class="progress-line">
+        <span id="overallBar"></span>
+      </div>
+
+      <p class="small-note" id="overallText">
+        0 de 5 categorías completadas.
+      </p>
+
+      <h3 style="margin-top:28px">
+        Choose a category / Elige una categoría
+      </h3>
+
+      <div class="category-grid" id="categoryGrid"></div>
+
+      <div class="locked-note">
+        Complete all four phases of a category to unlock the next one. /
+        Completa las cuatro fases de una categoría para desbloquear la siguiente.
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECCIÓN DE FASES -->
+
+  <section class="learning-screen" id="phases">
+    <div class="learning-top">
+      <div>
+        <div class="eyebrow" id="phaseCategoryLabel">
+          COLORS / COLORES
+        </div>
+
+        <h2 id="phaseCategoryTitle">
+          Choose a phase / Elige una fase
+        </h2>
+      </div>
+
+      <button class="secondary" type="button" onclick="showDashboard()">
+        ← MENU / MENÚ
+      </button>
+    </div>
+
+    <div class="panel">
+      <p class="muted">
+        Each phase has 10 activities. You need 10 correct answers to complete it. /
+        Cada fase tiene 10 actividades. Necesitas 10 respuestas correctas para completarla.
+      </p>
+
+      <div class="phase-grid" id="phaseGrid"></div>
+    </div>
+  </section>
+
+  <!-- ACTIVIDAD -->
+
+  <section class="learning-screen" id="activityScreen">
+    <div class="learning-top">
+      <div>
+        <div class="eyebrow" id="activityCategory">
+          COLORS / COLORES
+        </div>
+
+        <h2 id="activityPhaseTitle">
+          Phase 1 / Fase 1
+        </h2>
+      </div>
+
+      <button class="secondary" type="button" onclick="showPhases()">
+        ← PHASES / FASES
+      </button>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800">
+        <span id="questionCounter">WORD 1 / 10</span>
+        <span id="scoreCounter">0 CORRECT</span>
+      </div>
+
+      <div class="progress-line">
+        <span id="questionBar"></span>
+      </div>
+
+      <div class="activity" id="activityContent"></div>
+
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* =====================================================
+   1. VOCABULARIO DE LAS CINCO CATEGORÍAS
+   ===================================================== */
+
+/*
+  Estructura de cada palabra:
+  [Inglés, Español, Emoji, Sinónimos en español, Sinónimos en inglés]
+*/
+
+const vocabulary = {
+
+  colors: {
+    title: "Colors / Colores",
+    icon: "🎨",
+    words: [
+      ["Red", "Rojo", "🔴", [], []],
+      ["Blue", "Azul", "🔵", [], []],
+      ["Yellow", "Amarillo", "🟡", [], []],
+      ["Green", "Verde", "🟢", [], []],
+      ["Orange", "Naranja", "🟠", [], []],
+      ["Purple", "Morado", "🟣", ["Violeta"], []],
+      ["Pink", "Rosado", "🌸", ["Rosa"], []],
+      ["Black", "Negro", "⚫", [], []],
+      ["White", "Blanco", "⚪", [], []],
+      ["Brown", "Marrón", "🟤", ["Cafe", "Café"], []]
+    ]
+  },
+
+  vehicles: {
+    title: "Vehicles / Vehículos",
+    icon: "🚗",
+    words: [
+      ["Car", "Carro", "🚗", ["Auto", "Coche"], ["Automobile"]],
+      ["Bus", "Autobús", "🚌", ["Bus"], []],
+      ["Bicycle", "Bicicleta", "🚲", ["Bici"], ["Bike"]],
+      ["Motorcycle", "Motocicleta", "🏍️", ["Moto"], ["Motorbike"]],
+      ["Train", "Tren", "🚆", [], []],
+      ["Airplane", "Avión", "✈️", ["Aeroplano"], ["Plane"]],
+      ["Boat", "Bote", "⛵", ["Barco"], []],
+      ["Truck", "Camión", "🚚", [], ["Lorry"]],
+      ["Helicopter", "Helicóptero", "🚁", [], []],
+      ["Taxi", "Taxi", "🚕", [], ["Cab"]]
+    ]
+  },
+
+  school: {
+    title: "School Supplies / Útiles escolares",
+    icon: "🎒",
+    words: [
+      ["Pencil", "Lápiz", "✏️", [], []],
+      ["Pen", "Bolígrafo", "🖊️", ["Pluma"], [],],
+      ["Book", "Libro", "📘", [], []],
+      ["Notebook", "Cuaderno", "📓", [], []],
+      ["Eraser", "Borrador", "🧽", ["Goma"], []],
+      ["Ruler", "Regla", "📏", [], []],
+      ["Backpack", "Mochila", "🎒", [], [],],
+      ["Scissors", "Tijeras", "✂️", [], []],
+      ["Glue", "Pegamento", "🧴", ["Goma"], []],
+      ["Crayon", "Crayón", "🖍️", ["Lapiz de cera", "Lápiz de cera"], []]
+    ]
+  },
+
+  animals: {
+    title: "Animals / Animales",
+    icon: "🐾",
+    words: [
+      ["Dog", "Perro", "🐶", [], []],
+      ["Cat", "Gato", "🐱", [], []],
+      ["Bird", "Pájaro", "🐦", ["Ave"], []],
+      ["Fish", "Pez", "🐟", [], []],
+      ["Horse", "Caballo", "🐴", [], []],
+      ["Cow", "Vaca", "🐮", [], []],
+      ["Lion", "León", "🦁", [], []],
+      ["Elephant", "Elefante", "🐘", [], []],
+      ["Rabbit", "Conejo", "🐰", ["Liebre"], []],
+      ["Monkey", "Mono", "🐵", ["Monito"], ["Ape"]]
+    ]
+  },
+
+  family: {
+    title: "Family Members / Familiares",
+    icon: "👨‍👩‍👧‍👦",
+    words: [
+      ["Mother", "Madre", "👩", ["Mamá"], ["Mom", "Mommy"]],
+      ["Father", "Padre", "👨", ["Papá"], ["Dad", "Daddy"]],
+      ["Sister", "Hermana", "👧", [], []],
+      ["Brother", "Hermano", "👦", [], []],
+      ["Grandmother", "Abuela", "👵", [], ["Grandma"]],
+      ["Grandfather", "Abuelo", "👴", [], ["Grandpa"]],
+      ["Daughter", "Hija", "👧", [], []],
+      ["Son", "Hijo", "👦", [], []],
+      ["Aunt", "Tía", "👩‍🦰", [], []],
+      ["Uncle", "Tío", "👨‍🦱", [], []]
+    ]
+  }
+
+};
+
+
+/* =====================================================
+   2. CONFIGURACIÓN DE LAS CUATRO FASES
+   ===================================================== */
+
+const phaseNames = [
+
+  {
+    title: "Base mode / Modo base",
+    description: "See the English word and write its meaning in Spanish.",
+    spanish: "Observa la palabra en inglés y escribe su significado en español."
+  },
+
+  {
+    title: "Translation / Traducción",
+    description: "See the Spanish meaning and write the English word.",
+    spanish: "Observa el significado en español y escribe la palabra en inglés."
+  },
+
+  {
+    title: "Pronunciation / Pronunciación",
+    description: "Read the English word aloud using your microphone.",
+    spanish: "Pronuncia en voz alta la palabra en inglés usando tu micrófono."
+  },
+
+  {
+    title: "Pronunciation + meaning / Pronunciación + significado",
+    description: "Say the English word and write its Spanish meaning.",
+    spanish: "Pronuncia la palabra en inglés y escribe su significado en español."
+  }
+
+];
+
+
+/* =====================================================
+   3. VARIABLES DEL PROGRAMA
+   ===================================================== */
+
+const categoryKeys = Object.keys(vocabulary);
+
+let userProfile = null;
+
+let progress = {};
+
+let currentCategory = "colors";
+let currentPhase = 0;
+
+let questionIndex = 0;
+let correctCount = 0;
+let answers = [];
+
+let questionLocked = false;
+
+let recognition = null;
+let listening = false;
+let currentRecognized = "";
+
+let profileReturnScreen = "home";
+
+
+/* =====================================================
+   4. CARGAR INFORMACIÓN GUARDADA
+   ===================================================== */
+
+function loadSavedData() {
+
+  try {
+    userProfile = JSON.parse(
+      localStorage.getItem("englishLearningUser") || "null"
+    );
+  } catch (error) {
+    userProfile = null;
+  }
+
+  try {
+    progress = JSON.parse(
+      localStorage.getItem("englishLearningProgress") || "{}"
+    );
+  } catch (error) {
+    progress = {};
+  }
+
+}
+
+function saveProgress() {
+
+  localStorage.setItem(
+    "englishLearningProgress",
+    JSON.stringify(progress)
+  );
+
+}
+
+
+/* =====================================================
+   5. CONTROL DE PANTALLAS
+   ===================================================== */
+
+const home = document.getElementById("home");
+const visual = document.getElementById("visual");
+const profile = document.getElementById("profile");
+
+const startButton = document.getElementById("startButton");
+const backButton = document.getElementById("backButton");
+const profileForm = document.getElementById("profileForm");
+
+function showScreen(screenName) {
+
+  home.style.display = "none";
+  visual.style.display = "none";
+  profile.style.display = "none";
+
+  profile.classList.remove("active");
+
+  document.querySelectorAll(".learning-screen").forEach(screen => {
+    screen.style.display = "none";
+    screen.classList.remove("active");
+  });
+
+  if (screenName === "home") {
+
+    home.style.display = "flex";
+    visual.style.display = "grid";
+
+  }
+
+  else if (screenName === "profile") {
+
+    profile.style.display = "flex";
+    profile.classList.add("active");
+
+  }
+
+  else {
+
+    const target = document.getElementById(screenName);
+
+    if (target) {
+      target.style.display = "block";
+      target.classList.add("active");
+    }
+
+  }
+
+}
+
+startButton.addEventListener("click", () => {
+
+  profileReturnScreen = "home";
+
+  if (userProfile) {
+    document.getElementById("userName").value = userProfile.name;
+    document.getElementById("userGrade").value = userProfile.grade;
+  }
+
+  showScreen("profile");
+
+  document.getElementById("userName").focus();
+
+});
+
+backButton.addEventListener("click", () => {
+
+  showScreen(profileReturnScreen);
+
+});
+
+function editProfile() {
+
+  profileReturnScreen = "dashboard";
+
+  if (userProfile) {
+    document.getElementById("userName").value = userProfile.name;
+    document.getElementById("userGrade").value = userProfile.grade;
+  }
+
+  showScreen("profile");
+
+}
+
+
+/* =====================================================
+   6. GUARDAR PERFIL
+   ===================================================== */
+
+profileForm.addEventListener("submit", event => {
+
+  event.preventDefault();
+
+  const name = document.getElementById("userName").value.trim();
+  const grade = document.getElementById("userGrade").value.trim();
+
+  if (!name || !grade) {
+    return;
+  }
+
+  userProfile = {
+    name: name,
+    grade: grade
+  };
+
+  localStorage.setItem(
+    "englishLearningUser",
+    JSON.stringify(userProfile)
+  );
+
+  document.getElementById("welcomeNote").textContent =
+    `Welcome, ${name}! / ¡Bienvenido/a, ${name}!`;
+
+  document.getElementById("welcomeNote").classList.add("show");
+
+  showDashboard();
+
+});
+
+
+/* =====================================================
+   7. CONTROL DEL PROGRESO
+   ===================================================== */
+
+function phaseDone(category, phase) {
+
+  return Boolean(
+    progress[category] &&
+    progress[category].phases &&
+    progress[category].phases[phase]
+  );
+
+}
+
+function categoryDone(category) {
+
+  return [0, 1, 2, 3].every(phase => {
+    return phaseDone(category, phase);
+  });
+
+}
+
+function categoryUnlocked(index) {
+
+  if (index === 0) {
+    return true;
+  }
+
+  const previousCategory = categoryKeys[index - 1];
+
+  return categoryDone(previousCategory);
+
+}
+
+function completedCategories() {
+
+  return categoryKeys.filter(category => {
+    return categoryDone(category);
+  }).length;
+
+}
+
+
+/* =====================================================
+   8. MENÚ PRINCIPAL
+   ===================================================== */
+
+function showDashboard() {
+
+  if (!userProfile) {
+    showScreen("profile");
+    return;
+  }
+
+  updateDashboard();
+
+  showScreen("dashboard");
+
+}
+
+function updateDashboard() {
+
+  document.getElementById("helloTitle").textContent =
+    `Welcome, ${userProfile.name}! / ¡Bienvenido/a, ${userProfile.name}!`;
+
+  document.getElementById("gradeLabel").textContent =
+    `Grade / Grado: ${userProfile.grade}`;
+
+  const completed = completedCategories();
+  const percentage = completed * 20;
+
+  document.getElementById("overallPercent").textContent =
+    percentage + "%";
+
+  document.getElementById("overallBar").style.width =
+    percentage + "%";
+
+  document.getElementById("overallText").textContent =
+    `${completed} de 5 categorías completadas / ${completed} of 5 categories completed.`;
+
+  const grid = document.getElementById("categoryGrid");
+
+  grid.innerHTML = "";
+
+  categoryKeys.forEach((key, index) => {
+
+    const category = vocabulary[key];
+
+    const unlocked = categoryUnlocked(index);
+    const finished = categoryDone(key);
+
+    const button = document.createElement("button");
+
+    button.className = "category-card";
+    button.disabled = !unlocked;
+
+    let status = "";
+
+    if (finished) {
+      status = "✓ COMPLETED / COMPLETADA";
+    } else if (unlocked) {
+      status = "AVAILABLE / DISPONIBLE";
+    } else {
+      status = "🔒 LOCKED / BLOQUEADA";
+    }
+
+    button.innerHTML = `
+      <span class="card-icon">${category.icon}</span>
+      <span class="card-title">${category.title}</span>
+      <div class="card-sub">
+        10 words / 10 palabras
+      </div>
+      <span class="status">${status}</span>
+    `;
+
+    button.addEventListener("click", () => {
+
+      currentCategory = key;
+
+      showPhases();
+
+    });
+
+    grid.appendChild(button);
+
+  });
+
+}
+
+
+/* =====================================================
+   9. SELECCIÓN DE FASES
+   ===================================================== */
+
+function showPhases() {
+
+  stopListening();
+
+  const category = vocabulary[currentCategory];
+
+  document.getElementById("phaseCategoryLabel").textContent =
+    category.title;
+
+  document.getElementById("phaseCategoryTitle").textContent =
+    "Choose a phase / Elige una fase";
+
+  const grid = document.getElementById("phaseGrid");
+
+  grid.innerHTML = "";
+
+  phaseNames.forEach((phase, index) => {
+
+    const unlocked =
+      index === 0 || phaseDone(currentCategory, index - 1);
+
+    const finished =
+      phaseDone(currentCategory, index);
+
+    const button = document.createElement("button");
+
+    button.className = "phase-card";
+    button.disabled = !unlocked;
+
+    const icons = ["📖", "🔤", "🎙️", "🏆"];
+
+    let status = "";
+
+    if (finished) {
+      status = "✓ COMPLETED / COMPLETADA";
+    } else if (unlocked) {
+      status = "START / COMENZAR";
+    } else {
+      status = "🔒 LOCKED / BLOQUEADA";
+    }
+
+    button.innerHTML = `
+      <span class="card-icon">${icons[index]}</span>
+      <span class="card-title">${phase.title}</span>
+      <div class="card-sub">${phase.spanish}</div>
+      <span class="status">${status}</span>
+    `;
+
+    button.addEventListener("click", () => {
+      startPhase(index);
+    });
+
+    grid.appendChild(button);
+
+  });
+
+  showScreen("phases");
+
+}
+
+
+/* =====================================================
+   10. INICIAR UNA FASE
+   ===================================================== */
+
+function startPhase(phase) {
+
+  stopListening();
+
+  currentPhase = phase;
+
+  questionIndex = 0;
+  correctCount = 0;
+  answers = [];
+
+  questionLocked = false;
+  currentRecognized = "";
+
+  showScreen("activityScreen");
+
+  renderQuestion();
+
+}
+
+
+/* =====================================================
+   11. MOSTRAR CADA PREGUNTA
+   ===================================================== */
+
+function renderQuestion() {
+
+  stopListening();
+
+  questionLocked = false;
+  currentRecognized = "";
+
+  const words = vocabulary[currentCategory].words;
+
+  const word = words[questionIndex];
+
+  const english = word[0];
+  const spanish = word[1];
+  const emoji = word[2];
+
+  const phase = currentPhase;
+
+  document.getElementById("activityCategory").textContent =
+    vocabulary[currentCategory].title;
+
+  document.getElementById("activityPhaseTitle").textContent =
+    phaseNames[phase].title;
+
+  document.getElementById("questionCounter").textContent =
+    `WORD ${questionIndex + 1} / 10 · PALABRA ${questionIndex + 1} / 10`;
+
+  document.getElementById("scoreCounter").textContent =
+    `${correctCount} CORRECT / CORRECTAS`;
+
+  document.getElementById("questionBar").style.width =
+    (questionIndex / 10 * 100) + "%";
+
+  const feedback = document.getElementById("feedback");
+
+  feedback.textContent = "";
+  feedback.className = "feedback";
+
+  let content = "";
+
+
+  /* FASE 1: INGLÉS A ESPAÑOL */
+
+  if (phase === 0) {
+
+    content = `
+      <div class="word-image">${emoji}</div>
+
+      <div class="eyebrow">
+        WHAT DOES IT MEAN? / ¿QUÉ SIGNIFICA?
+      </div>
+
+      <div class="target-word">${english}</div>
+
+      <input
+        class="answer-input"
+        id="answerInput"
+        type="text"
+        autocomplete="off"
+        placeholder="Write in Spanish / Escribe en español"
+      >
+
+      <div class="activity-actions">
+        <button class="primary" onclick="checkTextAnswer()">
+          CHECK / COMPROBAR
+        </button>
+      </div>
+    `;
+
+  }
+
+
+  /* FASE 2: ESPAÑOL A INGLÉS */
+
+  else if (phase === 1) {
+
+    content = `
+      <div class="word-image">${emoji}</div>
+
+      <div class="eyebrow">
+        WRITE IN ENGLISH / ESCRIBE EN INGLÉS
+      </div>
+
+      <div class="target-word">${spanish}</div>
+
+      <input
+        class="answer-input"
+        id="answerInput"
+        type="text"
+        autocomplete="off"
+        placeholder="Write in English / Escribe en inglés"
+      >
+
+      <div class="activity-actions">
+        <button class="primary" onclick="checkTextAnswer()">
+          CHECK / COMPROBAR
+        </button>
+      </div>
+    `;
+
+  }
+
+
+  /* FASE 3: PRONUNCIACIÓN */
+
+  else if (phase === 2) {
+
+    content = `
+      <div class="word-image">${emoji}</div>
+
+      <div class="eyebrow">
+        SAY THE WORD / PRONUNCIA LA PALABRA
+      </div>
+
+      <div class="target-word">${english}</div>
+
+      <input
+        class="answer-input"
+        id="answerInput"
+        type="text"
+        autocomplete="off"
+        placeholder="Voice recognition / Reconocimiento de voz"
+        readonly
+      >
+
+      <div class="activity-actions">
+<div class="activity-actions">
+
+    <button class="secondary" onclick="playAudio(1)">
+        🔊 NORMAL / NORMAL
+    </button>
+
+    <button class="secondary" onclick="playAudio(0.65)">
+        🔊 SLOW / LENTO
+    </button>
+
+</div>
+        <button
+          class="primary mic-btn"
+          id="micButton"
+          onclick="startListening()"
+        >
+          🎙️ SPEAK / HABLAR
+        </button>
+
+        <button
+          class="primary"
+          onclick="checkPronunciation()"
+        >
+          CHECK / COMPROBAR
+        </button>
+
+      </div>
+
+      <p class="small-note">
+        Use the microphone to pronounce the word. /
+        Utiliza el micrófono para pronunciar la palabra.
+      </p>
+
+      <p class="small-note">
+        Speech recognition checks the recognized word, not your accent. /
+        El reconocimiento comprueba la palabra identificada, no tu acento.
+      </p>
+    `;
+
+  }
+
+
+  /* FASE 4: PRONUNCIACIÓN Y SIGNIFICADO */
+
+  else if (phase === 3 && currentCategory === "colors") {
+
+    const colors = [
+        "#FF0000", "#0000FF", "#FFFF00",
+        "#008000", "#FFA500", "#800080",
+        "#FFC0CB", "#000000", "#FFFFFF",
+        "#A52A2A"
+    ];
+
+    const options = colors.map((color, index) => ({
+        color,
+        index
+    }));
+
+    for (let i = options.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [options[i], options[j]] = [options[j], options[i]];
+    }
+
+    content = `
+
+        <div class="target-word">${spanish}</div>
+
+        <div class="eyebrow">
+            PRONUNCIATION / PRONUNCIACIÓN
+        </div>
+
+        <button class="primary mic-btn"
+                id="micButton"
+                onclick="startListening()">
+            🎙️ SPEAK / HABLAR
+        </button>
+
+        <div id="voiceStatus" style="margin:15px"></div>
+
+        <div class="eyebrow">
+            WRITE IN ENGLISH / ESCRIBE EN INGLÉS
+        </div>
+
+        <input class="answer-input"
+               id="answerInput"
+               type="text"
+               autocomplete="off"
+               placeholder="English / Inglés">
+
+        <div class="eyebrow" style="margin-top:20px">
+            SELECT THE COLOR / SELECCIONA EL COLOR
+        </div>
+
+        <div style="display:grid;
+                    grid-template-columns:repeat(5,1fr);
+                    gap:15px;
+                    margin:20px auto;
+                    max-width:350px">
+
+            ${options.map(option => `
+                <button
+                    type="button"
+                    data-color-index="${option.index}"
+                    aria-pressed="false"
+                    aria-label="${words[option.index][1]}"
+                    onclick="selectPhaseFourColor(this)"
+                    style="width:100%;
+                           aspect-ratio:1;
+                           border-radius:50%;
+                           border:2px solid #dfe5ef;
+                           background:${option.color};
+                           cursor:pointer">
+                </button>
+            `).join("")}
+
+        </div>
+
+        <button class="primary"
+                onclick="checkColorAssessment()">
+            CHECK / COMPROBAR
+        </button>
+
+    `;
+
+}
+
+  else if (phase === 3) {
+
+    content = `
+      <div class="eyebrow">
+        SAY THE WORD / PRONUNCIA LA PALABRA
+      </div>
+
+      <<div class="target-word">${spanish}</div>
+
+      <div class="activity-actions">
+
+        <button
+          class="primary mic-btn"
+          id="micButton"
+          onclick="startListening()"
+        >
+          🎙️ SPEAK / HABLAR
+        </button>
+
+      </div>
+
+      <input
+        class="answer-input"
+        id="answerInput"
+        type="text"
+        autocomplete="off"
+        placeholder="Write in English / Escribe en inglés"
+      >
+
+      <div class="activity-actions">
+
+        <button
+          class="primary"
+          onclick="checkPhaseFour()"
+        >
+          CHECK BOTH / COMPROBAR AMBAS
+        </button>
+
+      </div>
+
+      <p class="small-note">
+    Pronounce and write the word in English. /
+    Pronuncia y escribe la palabra en inglés.
+</p>
+    `;
+
+  }
+
+  document.getElementById("activityContent").innerHTML = content;
+
+  const input = document.getElementById("answerInput");
+
+ if (input && phase < 2) {
+    input.focus();
+
+    input.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            checkTextAnswer();
+        }
+    });
+}
+
+}
+/* =====================================================
+   12. NORMALIZAR RESPUESTAS
+   ===================================================== */
+
+function normalize(text) {
+
+  return (text || "")
+    .toLocaleLowerCase("es")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .replace(/\s+/g, " ");
+
+}
+
+function answerIsCorrect(userAnswer, expectedAnswer, alternatives = []) {
+
+  const answer = normalize(userAnswer);
+
+  if (!answer) {
+    return false;
+  }
+
+  const acceptedAnswers = [
+    expectedAnswer,
+    ...alternatives
+  ];
+
+  return acceptedAnswers.some(option => {
+    return answer === normalize(option);
+  });
+
+}
+
+
+/* =====================================================
+   13. COMPROBAR FASES 1 Y 2
+   ===================================================== */
+
+function checkTextAnswer() {
+
+  if (questionLocked) return;
+
+  const input = document.getElementById("answerInput");
+
+  if (!input || !input.value.trim()) {
+
+    setFeedback(
+      false,
+      "Write your answer first. / Escribe tu respuesta primero."
+    );
+
+    return;
+  }
+
+  const word = vocabulary[currentCategory].words[questionIndex];
+
+  const english = word[0];
+  const spanish = word[1];
+
+  let correct = false;
+  let expected = "";
+  let alternatives = [];
+
+  if (currentPhase === 0) {
+
+    expected = spanish;
+    alternatives = word[3] || [];
+
+    correct = answerIsCorrect(
+      input.value,
+      expected,
+      alternatives
+    );
+
+  }
+
+  else if (currentPhase === 1) {
+
+    expected = english;
+    alternatives = word[4] || [];
+
+    correct = answerIsCorrect(
+      input.value,
+      expected,
+      alternatives
+    );
+
+  }
+
+  recordAnswer(
+    correct,
+    `${english} / ${spanish}`
+  );
+
+}
+
+
+/* =====================================================
+   14. RECONOCIMIENTO DE VOZ
+   ===================================================== */
+function playAudio(speed) {
+
+    if (listening) return;
+
+    const word = vocabulary[currentCategory].words[questionIndex][0];
+
+    const audio = new SpeechSynthesisUtterance(word);
+
+    audio.lang = "en-US";
+    audio.rate = speed;
+    audio.volume = 1;
+
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(audio);
+
+}
+function startListening() {
+
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+
+    setFeedback(
+      false,
+      "Speech recognition is not supported. Use Chrome or Edge. / El reconocimiento de voz no está disponible. Utiliza Chrome o Edge."
+    );
+
+    return;
+  }
+
+  if (!window.isSecureContext) {
+
+    setFeedback(
+      false,
+      "Microphone access requires HTTPS or localhost. / El micrófono requiere HTTPS o localhost."
+    );
+
+    return;
+  }
+
+  if (listening) {
+    return;
+  }
+
+  currentRecognized = "";
+
+  recognition = new SpeechRecognition();
+
+  recognition.lang = "en-US";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 3;
+
+  recognition.onstart = () => {
+
+    listening = true;
+
+    const button = document.getElementById("micButton");
+
+    if (button) {
+      button.textContent = "LISTENING... / ESCUCHANDO...";
+    }
+
+  };
+
+  recognition.onresult = event => {
+
+    const transcript =
+      event.results[0][0].transcript.trim();
+
+    currentRecognized = transcript.replace(/[.,!?;:]/g, "").trim();
+
+if (currentPhase === 3 && currentCategory === "colors") {
+
+    const word = vocabulary[currentCategory].words[questionIndex];
+
+    const correct = answerIsCorrect(currentRecognized, word[0]);
+
+    document.getElementById("voiceStatus").textContent =
+        correct
+        ? "✅ Correct / Correcto"
+        : "❌ Incorrect / Incorrecto";
+
+    return;
+
+}
+
+    const input = document.getElementById("answerInput");
+
+    if (input && currentPhase === 2) {
+      input.value = transcript;
+    }
+
+    setFeedback(
+      true,
+      `Recognized: ${transcript} / Reconocido: ${transcript}`
+    );
+
+  };
+
+  recognition.onerror = event => {
+
+    let message = event.error;
+
+    if (event.error === "not-allowed") {
+      message = "Microphone permission denied / Permiso del micrófono denegado";
+    }
+
+    else if (event.error === "no-speech") {
+      message = "No speech detected / No se detectó ninguna voz";
+    }
+
+    setFeedback(
+      false,
+      `Microphone error: ${message}. / Error del micrófono: ${message}.`
+    );
+
+  };
+
+  recognition.onend = () => {
+
+    listening = false;
+
+    const button = document.getElementById("micButton");
+
+    if (button) {
+      button.textContent = "🎙️ SPEAK / HABLAR";
+    }
+
+  };
+
+  try {
+
+    recognition.start();
+
+  } catch (error) {
+
+    listening = false;
+
+    setFeedback(
+      false,
+      "Could not start the microphone. / No se pudo activar el micrófono."
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   15. DETENER RECONOCIMIENTO DE VOZ
+   ===================================================== */
+
+function stopListening() {
+
+  if (recognition && listening) {
+
+    try {
+      recognition.stop();
+    } catch (error) {
+      // El reconocimiento puede haberse detenido previamente.
+    }
+
+  }
+
+  listening = false;
+
+  recognition = null;
+
+}
+
+
+/* =====================================================
+   16. COMPROBAR FASE 3
+   ===================================================== */
+
+function checkPronunciation() {
+
+  if (questionLocked) return;
+
+  const word = vocabulary[currentCategory].words[questionIndex];
+
+  const english = word[0];
+
+  if (!currentRecognized) {
+
+    setFeedback(
+      false,
+      "Use the microphone before checking. / Utiliza el micrófono antes de comprobar."
+    );
+
+    return;
+  }
+
+  const correct = answerIsCorrect(
+    currentRecognized,
+    english,
+    word[4] || []
+  );
+
+  recordAnswer(
+    correct,
+    `${english} / ${word[1]}`,
+    `Recognized: ${currentRecognized} / Reconocido: ${currentRecognized}`
+  );
+
+}
+
+
+/* =====================================================
+   17. COMPROBAR FASE 4
+   ===================================================== */
+function selectPhaseFourColor(button) {
+
+    if (questionLocked) return;
+
+    document.querySelectorAll("[data-color-index]")
+        .forEach(option => {
+            option.style.outline = "none";
+            option.setAttribute("aria-pressed", "false");
+        });
+
+    button.style.outline = "4px solid #7898ff";
+    button.style.outlineOffset = "4px";
+    button.setAttribute("aria-pressed", "true");
+
+}
+
+
+function checkColorAssessment() {
+
+    if (questionLocked || listening) return;
+
+    const word = vocabulary[currentCategory].words[questionIndex];
+
+    const input = document.getElementById("answerInput");
+
+    const selected = document.querySelector(
+        '[data-color-index][aria-pressed="true"]'
+    );
+
+    if (!currentRecognized || !input.value.trim() || !selected) {
+
+        setFeedback(
+            false,
+            "Complete all activities / Completa todas las actividades."
+        );
+
+        return;
+
+    }
+
+    const pronunciationCorrect =
+        answerIsCorrect(currentRecognized, word[0]);
+
+    const writingCorrect =
+        answerIsCorrect(input.value, word[0]);
+
+    const colorCorrect =
+        Number(selected.dataset.colorIndex) === questionIndex;
+
+    const detail =
+        `Pronunciation / Pronunciación: ${pronunciationCorrect ? "✅" : "❌"} · ` +
+        `Writing / Escritura: ${writingCorrect ? "✅" : "❌"} · ` +
+        `Color / Color: ${colorCorrect ? "✅" : "❌"}`;
+
+    recordAnswer(
+        pronunciationCorrect && writingCorrect && colorCorrect,
+        `${word[0]} / ${word[1]}`,
+        detail
+    );
+
+}
+
+function checkPhaseFour() {
+
+  if (questionLocked) return;
+
+  const input = document.getElementById("answerInput");
+
+  if (!input || !input.value.trim()) {
+
+    setFeedback(
+      false,
+      "Write the meaning first. / Escribe el significado primero."
+    );
+
+    return;
+  }
+
+  const word = vocabulary[currentCategory].words[questionIndex];
+
+  const english = word[0];
+  const spanish = word[1];
+
+  const pronunciationCorrect = answerIsCorrect(
+    currentRecognized,
+    english,
+    word[4] || []
+  );
+
+  const meaningCorrect = answerIsCorrect(
+    input.value,
+    spanish,
+    word[3] || []
+  );
+
+  let detail = "";
+
+  if (!pronunciationCorrect && !meaningCorrect) {
+
+    detail =
+      `Pronunciation incorrect / Pronunciación incorrecta. ` +
+      `Meaning incorrect / Significado incorrecto.`;
+
+  }
+
+  else if (!pronunciationCorrect) {
+
+    detail =
+      `Pronunciation incorrect / Pronunciación incorrecta.`;
+
+  }
+
+  else if (!meaningCorrect) {
+
+    detail =
+      `Meaning incorrect / Significado incorrecto.`;
+
+  }
+
+  else {
+
+    detail =
+      "Pronunciation and meaning correct / Pronunciación y significado correctos.";
+
+  }
+
+  const bothCorrect =
+    pronunciationCorrect && meaningCorrect;
+
+  currentRecognized = "";
+
+  recordAnswer(
+    bothCorrect,
+    `${english} / ${spanish}`,
+    detail
+  );
+
+}
+
+
+/* =====================================================
+   18. MOSTRAR RESULTADO DE UNA RESPUESTA
+   ===================================================== */
+
+function setFeedback(isCorrect, message) {
+
+  const box = document.getElementById("feedback");
+
+  box.className = "feedback " + (
+    isCorrect ? "good" : "bad"
+  );
+
+  box.textContent = message;
+
+}
+
+
+/* =====================================================
+   19. REGISTRAR RESPUESTA Y PASAR A LA SIGUIENTE
+   ===================================================== */
+
+function recordAnswer(isCorrect, expectedAnswer, detail = "") {
+
+  if (questionLocked) return;
+
+  questionLocked = true;
+
+  stopListening();
+
+  answers.push(isCorrect);
+
+  if (isCorrect) {
+
+    correctCount++;
+
+    setFeedback(
+      true,
+      "Correct! / ¡Correcto!"
+    );
+
+  }
+
+  else {
+
+    let message =
+      `Not quite. Correct answer: ${expectedAnswer}. / ` +
+      `No es correcto. Respuesta correcta: ${expectedAnswer}.`;
+
+    if (detail) {
+      message += " " + detail;
+    }
+
+    setFeedback(false, message);
+
+  }
+
+  document.getElementById("scoreCounter").textContent =
+    `${correctCount} CORRECT / CORRECTAS`;
+
+  document.getElementById("questionBar").style.width =
+    ((questionIndex + 1) / 10 * 100) + "%";
+
+  document.querySelectorAll("#activityContent button").forEach(button => {
+    button.disabled = true;
+  });
+
+  const input = document.getElementById("answerInput");
+
+  if (input) {
+    input.disabled = true;
+  }
+
+  const nextButton = document.createElement("button");
+
+  nextButton.className = "primary btn-small";
+  nextButton.style.marginTop = "12px";
+
+  nextButton.textContent =
+    questionIndex === 9
+      ? "SEE RESULT / VER RESULT"
+      : "NEXT / SIGUIENTE";
+
+  nextButton.onclick = () => {
+
+    questionIndex++;
+
+    if (questionIndex >= 10) {
+    showGameResult();
+}
+
+    else {
+      renderQuestion();
+    }
+
+  };
+
+  document.getElementById("activityContent").appendChild(nextButton);
+  nextButton.focus();
+}
+
+
+/* =====================================================
+   20. PERSONAJE PARA ANIMACIONES DE RESULTADO
+   ===================================================== */
+
+function mascotHTML() {
+
+  return `
+    <div class="mascot" aria-hidden="true">
+      <div class="antenna"></div>
+
+      <div class="mascot-body">
+
+        <div class="face">
+          <i class="eye"></i>
+          <i class="eye"></i>
+        </div>
+
+        <div class="cheek left"></div>
+        <div class="cheek right"></div>
+        <div class="smile"></div>
+
+      </div>
+    </div>
+  `;
+
+}
+
+
+/* =====================================================
+   21. FINALIZAR FASE Y EVALUAR LAS DIEZ RESPUESTAS
+   ===================================================== */
+
+function finishPhase() {
+
+  stopListening();
+
+  const success = correctCount === 10;
+
+  const activity = document.getElementById("activityContent");
+
+  document.getElementById("questionBar").style.width = "100%";
+
+
+  /* SI LAS DIEZ RESPUESTAS SON CORRECTAS */
+
+  if (success) {
+
+    if (!progress[currentCategory]) {
+
+      progress[currentCategory] = {
+        phases: {}
+      };
+
+    }
+
+    progress[currentCategory].phases[currentPhase] = true;
+
+    saveProgress();
+
+    activity.innerHTML = `
+
+      <div class="result-box success">
+
+        <div class="result-character">
+          ${mascotHTML()}
+        </div>
+
+        <h2>¡Lo Lograste!</h2>
+
+        <p class="muted">
+          Perfect score! You answered all 10 correctly. /
+          ¡Puntuación perfecta! Respondiste correctamente las 10 palabras.
+        </p>
+
+        <p>
+          <strong>10 / 10</strong>
+        </p>
+
+        <div class="activity-actions">
+
+          <button
+            class="secondary"
+            onclick="showPhases()"
+          >
+            FINISHED / TERMINADO
+          </button>
+
+          <button
+            class="primary"
+            onclick="continueAfterPhase()"
+          >
+            CONTINUE / SEGUIR →
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+  }
+
+
+  /* SI HUBO UNA O MÁS RESPUESTAS INCORRECTAS */
+
+  else {
+
+    activity.innerHTML = `
+
+      <div class="result-box retry">
+
+        <div class="result-character falling">
+          ${mascotHTML()}
+        </div>
+
+        <h2>¡Tú Puedes Mejorar!</h2>
+
+        <p class="muted">
+          You got ${correctCount} out of 10 correct. /
+          Tuviste ${correctCount} respuestas correctas de 10.
+        </p>
+
+        <p class="muted">
+          Try the whole phase again. /
+          Intenta nuevamente toda la fase.
+        </p>
+
+        <div class="activity-actions">
+
+          <button
+            class="secondary"
+            onclick="showPhases()"
+          >
+            FINISHED / TERMINADO
+          </button>
+
+          <button
+            class="primary"
+            onclick="startPhase(currentPhase)"
+          >
+            RETRY ALL / REINTENTAR TODO
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+  }
+
+}
+
+
+/* =====================================================
+   22. CONTINUAR DESPUÉS DE COMPLETAR UNA FASE
+   ===================================================== */
+
+function continueAfterPhase() {
+
+  if (currentPhase < 3) {
+
+    startPhase(currentPhase + 1);
+
+  }
+
+  else {
+
+    showDashboard();
+
+  }
+
+}
+
+
+/* =====================================================
+   23. INICIAR LA APLICACIÓN
+   ===================================================== */
+
+loadSavedData();
+
+/*
+  Si el usuario ya tiene un perfil guardado,
+  se cargan sus datos en los campos.
+  El usuario puede iniciar normalmente desde la bienvenida.
+*/
+
+if (userProfile) {
+
+  document.getElementById("userName").value =
+    userProfile.name;
+
+  document.getElementById("userGrade").value =
+    userProfile.grade;
+
+}
+
+</script>
+
+<script src="resultados/resultados.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+/* Ambientación exclusiva de la pantalla de resultados. */
+.game-result {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(16px, 4vw, 32px); border-radius: 24px;
+  border: 1px solid var(--result-accent);
+  background: radial-gradient(ellipse at top, color-mix(in srgb, var(--result-accent) 18%, #10162a), #080d19 72%);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--result-accent) 30%, transparent);
+  color: #f4f7ff; text-align: center;
+}
+.game-kicker { color: var(--result-accent); font-size: 12px; font-weight: 850; letter-spacing: .13em; }
+.game-art { position: relative; max-width: 440px; margin: 16px auto; overflow: hidden; border-radius: 16px; border: 2px solid var(--result-accent); box-shadow: 0 0 22px color-mix(in srgb, var(--result-accent) 45%, transparent); background: #080d19; }
+.game-art img { display: block; width: 100%; height: auto; aspect-ratio: 1.25; object-fit: contain; }
+.game-points { color: var(--result-accent); font-size: clamp(42px, 8vw, 68px); line-height: 1.1; font-weight: 900; text-shadow: 0 0 20px color-mix(in srgb, var(--result-accent) 55%, transparent); }
+.game-points small { font-size: .5em; color: #d6deef; }
+.game-meter { height: 9px; margin: 16px auto; border-radius: 10px; overflow: hidden; background: #28344c; max-width: 440px; }
+.game-meter span { display:block; height:100%; border-radius:inherit; background:var(--result-accent); box-shadow:0 0 12px var(--result-accent); transform-origin:left; animation:game-fill .8s ease-out both; }
+.game-result h2 { font-size: clamp(19px, 3.5vw, 30px); margin: 16px 0 8px; color:#fff; line-height:1.3; }
+.game-spanish { color:#dce7ff; font-size:17px; font-weight:700; line-height:1.5; margin: 8px 0; }
+.game-note { color:#acb9d1; font-size:14px; }
+.game-result .secondary { background:#111b2e; color:#f3f6ff; border:1px solid var(--result-accent); }
+.game-result .primary { background:linear-gradient(100deg,#2949b5,#753fc2); color:white; border:1px solid var(--result-accent); }
+.game-score-0 .game-art img { animation: game-rise 1.8s ease-out both; }
+.game-score-1 .game-art img { animation: game-step 1.3s ease-out both; }
+.game-score-2 .game-art { animation: game-double 1.5s ease-in-out both; }
+.game-score-3 .game-art img { animation: game-forward 1.8s ease-out both; }
+.game-score-4 .game-art img { animation: game-trail 2s ease-out both; }
+.game-score-5 .game-art img { animation: game-transform 1.8s ease-out both; }
+.game-score-6 .game-art { animation: game-charge 2s ease-out both; }
+.game-score-7 .game-art img { animation: game-stairs 1.8s ease-out both; }
+.game-score-8 .game-art img { animation: game-goal 2s ease-out both; }
+.game-score-9 .game-art img { animation: game-summit 1.8s ease-out both; }
+.game-score-10 .game-art img { animation: game-victory 1.7s ease-out both; }
+@keyframes game-fill { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@keyframes game-rise { 0% { opacity:.45; transform:translateY(20px) scale(.96); } 100% { opacity:1; transform:none; } }
+@keyframes game-step { 0% { transform:translateX(-22px); } 45% { transform:translateX(5px); } 100% { transform:none; } }
+@keyframes game-double { 0%,40%,80%,100% { box-shadow:0 0 16px var(--result-accent); } 20%,60% { box-shadow:0 0 38px var(--result-accent); } }
+@keyframes game-forward { from { transform:scale(.88); opacity:.6; } to { transform:scale(1); opacity:1; } }
+@keyframes game-trail { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+@keyframes game-transform { from { filter:grayscale(1); } to { filter:grayscale(0); } }
+@keyframes game-charge { 0% { box-shadow:0 0 0 var(--result-accent); } 70% { box-shadow:0 0 48px var(--result-accent); } 100% { box-shadow:0 0 22px var(--result-accent); } }
+@keyframes game-stairs { 0% { transform:translateY(32px); } 30% { transform:translateY(21px); } 60% { transform:translateY(10px); } 100% { transform:none; } }
+@keyframes game-goal { 0% { filter:brightness(.65); } 70% { filter:brightness(1.25); } 100% { filter:brightness(1); } }
+@keyframes game-summit { from { transform:scale(1.13) translateY(18px); } to { transform:none; } }
+@keyframes game-victory { 0% { transform:scale(.85) rotate(-3deg); } 45% { transform:scale(1.05) rotate(1deg); } 100% { transform:none; } }
+.game-confetti { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.game-confetti i { position:absolute; left:calc(var(--i) * 6.25%); top:-12px; width:8px; height:12px; background:#ffda61; border-radius:2px; animation:game-confetti-fall 2.3s linear calc(var(--i) * .09s) 2 both; }
+.game-confetti i:nth-child(3n) { background:#fff; }
+.game-confetti i:nth-child(3n+1) { background:#ff914d; }
+@keyframes game-confetti-fall { from { transform:translateY(-20px) rotate(0); } to { transform:translateY(380px) rotate(480deg); } }
+@media (prefers-reduced-motion: reduce) { .game-result *, .game-result *::before, .game-result *::after { animation:none !important; } .game-confetti { display:none; } }
+/* =====================================================
+   DISTRIBUCIÓN HORIZONTAL DE RESULTADOS
+   ===================================================== */
+
+.activity:has(.game-result) {
+    max-width: 100%;
+    margin-top: 15px;
+}
+
+.game-result {
+    padding: 20px;
+}
+
+.game-result .game-art {
+    margin: 0 auto;
+    width: 100%;
+}
+
+.game-result .game-art img {
+    aspect-ratio: auto;
+    max-height: 350px;
+    object-fit: contain;
+}
+
+.game-result h2 {
+    font-size: 23px;
+    margin: 8px 0;
+}
+
+.game-spanish {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+.game-points {
+    font-size: 55px;
+}
+
+.game-meter {
+    width: 100%;
+    margin: 8px 0;
+}
+
+.game-note {
+    margin: 5px 0;
+}
+
+.game-result .activity-actions {
+    margin-top: 8px;
+}
+
+.panel:has(.game-result) .feedback:empty {
+    display: none;
+}
+
+
+/* DISTRIBUCIÓN PARA COMPUTADORAS */
+
+@media (min-width: 700px) {
+
+    .game-result {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 8px 25px;
+    }
+
+    .game-result .game-art {
+        grid-column: 1;
+        grid-row: 1 / span 8;
+        max-width: none;
+    }
+
+    .game-result > :not(.game-art) {
+        grid-column: 2;
+    }
+
+}
